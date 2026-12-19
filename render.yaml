@@ -5,3 +5,21 @@ services:
     buildCommand: ""
     staticPublishPath: .
     autoDeploy: true
+  - type: web
+    runtime: node
+    name: ai-for-executives-api
+    plan: free
+    rootDir: api
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: TO_EMAIL
+        value: support@ai-for-executives.academy
+      - key: FROM_EMAIL
+        value: AI for Executives <bookings@ai-for-executives.academy>
+      - key: ALLOWED_ORIGINS
+        value: https://ai-for-executives.onrender.com,https://ai-for-executives.academy,https://www.ai-for-executives.academy

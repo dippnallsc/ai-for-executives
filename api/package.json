@@ -1,0 +1,8 @@
+{
+  "name": "ai-for-executives-api",
+  "private": true,
+  "description": "Emails AI for Executives seat requests through Resend",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

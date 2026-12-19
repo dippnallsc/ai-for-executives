@@ -18,19 +18,33 @@ visit http://localhost:8000.
 `render.yaml` defines a Render static site (`ai-for-executives`) that publishes
 the repository root with no build command. Every push to `main` redeploys it.
 
-## Sign-up emails
+## Sign-up emails (Resend)
 
-Each seat request is emailed to support@ai-for-executives.academy through
-[FormSubmit](https://formsubmit.co), a free form-to-email service with no account
-to set up. The email has the person's name, email, company, role, chosen city,
-date, venue, price and notes, and replying to it replies to the person.
+The form posts each seat request to a small email service in `api/`
+(`ai-for-executives-api` on Render). It emails the request to
+support@ai-for-executives.academy through [Resend](https://resend.com), with the
+person's name, email, company, role, city, date, venue, price and notes. Replying
+to the email replies to the person.
 
-The very first request sends an activation email to that address. Click the link
-in it once, and from then on every request is delivered. Until it is activated,
-the form shows an error to whoever submits it.
+The service has no dependencies (`api/server.js`). It accepts posts only from the
+origins in `ALLOWED_ORIGINS`, limits each address to 5 requests per 10 minutes and
+drops posts that fill the hidden `website` field, which only bots do.
 
-To send requests somewhere else, change the address at the end of `FORM_ENDPOINT`
-near the bottom of `index.html`.
+Environment variables on the Render service:
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | A Resend API key with sending access. Set this in the Render dashboard; never commit it. |
+| `TO_EMAIL` | `support@ai-for-executives.academy` |
+| `FROM_EMAIL` | `AI for Executives <bookings@ai-for-executives.academy>` |
+| `ALLOWED_ORIGINS` | The site's addresses, comma-separated |
+
+Resend only sends from a domain you have verified. In Resend, add the domain
+`ai-for-executives.academy` and add the DNS records it shows at your domain
+registrar. Sending works once Resend marks the domain verified.
+
+The service is on Render's free plan, which sleeps when idle. The page pings
+`/health` as it loads so the service is awake by the time someone submits.
 
 ## Editing content
 
@@ -44,4 +58,4 @@ the diagnostic example is `rub`, and the FAQ is `faqs`.
 - Replace the course lead placeholder portrait with a photo.
 - Confirm venues and dates: only Sandton Convention Centre is named; the others
   are placeholder descriptions, and none are booked.
-- Activate the sign-up emails (see above).
+- Set `RESEND_API_KEY` and verify the domain in Resend (see above).
