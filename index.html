@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Executives</title>
+<meta name="description" content="AI for Executives: a one-day, in-person leadership intensive. Understand where AI is going, use it yourself and leave with a 90-day AI plan. Cohorts in London, Cape Town and Johannesburg in 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f3f3f3,#181818);--red:#e4002b;--inv:light-dark(#0b0b0b,#f2f2f2);--invink:light-dark(#fff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--red);color:#fff;font:600 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#b80023}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+nav .logo{font-weight:800;font-stretch:112%;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav .logo i{width:14px;height:14px;background:var(--red);display:block}
+nav .links{display:flex;gap:20px}
+nav .links a{text-decoration:none;color:var(--grey);font-weight:600}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{border-top:8px solid var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--grey);margin-top:20px}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:28px 0;border-top:2px solid var(--ink)}
+.facts div{flex:1 1 120px;padding:12px 16px 12px 0}
+.facts b{display:block;font-size:30px;font-stretch:112%;font-weight:800;line-height:1.1}
+.facts span{color:var(--grey);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-height:380px}}
+
+.wave{border-top:4px solid var(--ink)}
+.wave p{font-size:17px}
+.split{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.split li{padding:18px;background:var(--panel);color:var(--grey)}
+.split li.on{background:var(--red);color:#fff}
+.split b{display:block;font-stretch:112%;font-weight:800;font-size:19px;margin-bottom:6px;color:inherit}
+.split span{font-size:15px}
+@media(max-width:480px){.split{grid-template-columns:minmax(0,1fr)}}
+/* outcome strip */
+.strip{background:var(--inv);color:var(--invink)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
+.strip h3{margin-bottom:8px}
+.strip p{color:color-mix(in srgb,var(--invink) 72%,transparent);margin:0}
+.strip .k{color:var(--red);font-weight:800;font-stretch:112%;font-size:15px;display:block;margin-bottom:10px}
+
+/* syllabus */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:40px}
+.head p{color:var(--grey);margin:0}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.day{display:grid;grid-template-columns:clamp(84px,14vw,200px) minmax(0,1fr);gap:clamp(16px,3vw,40px);border-top:4px solid var(--ink);padding-top:22px;margin-bottom:48px}
+.day .num{font-size:clamp(84px,13vw,190px);font-weight:800;font-stretch:125%;line-height:.8;color:var(--red)}
+.day .num small{display:block;font-size:15px;color:var(--grey);font-stretch:100%;font-weight:600;line-height:1.3;margin-top:14px}
+.day h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.day .sub{color:var(--grey);margin-bottom:18px}
+.sess{list-style:none;margin:0;padding:0}
+.sess li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.sess time{font-weight:600;color:var(--grey);font-variant-numeric:tabular-nums}
+.sess b{display:block}
+.sess span{color:var(--grey);font-size:15px}
+.sess li.build b::after{content:"Hands-on";margin-left:8px;font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:1px 7px;vertical-align:2px}
+.ship{background:var(--panel);padding:14px 16px;margin-top:6px;font-weight:600}
+.ship em{font-style:normal;color:var(--red)}
+
+/* capstone */
+.cap{background:var(--red);color:#fff}
+.cap .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cap p{color:rgba(255,255,255,.88)}
+.cap ul{margin:0 0 1em;padding-left:20px}
+.cap li{margin-bottom:6px}
+.rub h3{margin-bottom:14px}
+.bar{margin-bottom:14px}
+.bar .l{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:5px}
+.bar .t{height:10px;background:rgba(255,255,255,.28)}
+.bar .t i{display:block;height:100%;background:#fff}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grades span{border:2px solid #fff;padding:6px 12px;font-weight:600;font-size:15px}
+@media(max-width:860px){.cap .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.cap>.wrap>div:first-child p b{color:#fff}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 20px}
+.pipe div{border-top:4px solid var(--ink);padding:12px 0 24px}
+.pipe small{color:var(--red);font-weight:800;font-stretch:112%;font-size:14px}
+.pipe b{display:block;font-stretch:112%;font-weight:800;font-size:19px;line-height:1.2;margin:4px 0 6px}
+.pipe span{color:var(--grey);font-size:15px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:20px;background:var(--panel);padding:clamp(18px,3vw,32px)}
+.spec ul{margin:12px 0 0;padding-left:18px}
+.spec li{margin-bottom:8px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:2px solid var(--ink)}
+.tl div{padding:16px 20px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--red)}
+.tl b{display:block;font-stretch:112%;font-weight:800;font-size:20px;margin:6px 0 4px}
+.tl span{color:var(--grey);font-size:15px}
+
+.kick{font-weight:600;color:var(--red);margin:0 0 14px}
+.tutor{display:grid;grid-template-columns:clamp(96px,22%,140px) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.tutor svg{width:100%;height:auto;display:block}
+/* faculty + venue */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.roles{list-style:none;padding:0;margin:20px 0 0}
+.roles li{padding:14px 0;border-top:1px solid var(--line)}
+.roles b{display:block}
+.roles span{color:var(--grey);font-size:15px}
+.venue svg{width:100%;height:auto;display:block;margin:18px 0}
+dl.vd{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;margin:0}
+dl.vd dt{color:var(--grey)}
+dl.vd dd{margin:0;font-weight:600}
+.note{font-size:13px;color:var(--grey);margin-top:12px}
+
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.pick button{text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);padding:14px 16px;cursor:pointer;min-height:44px}
+.pick button:hover{border-color:var(--ink)}
+.pick button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.pick b{display:block;font-size:22px;font-stretch:112%;font-weight:800}
+.pick span{display:block;font-size:14px;opacity:.85}
+.vpanel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:20px;align-items:start}
+.vpanel svg{width:100%;height:auto;display:block}
+.vprice{margin:18px 0 14px}.vprice b{font-size:40px;font-stretch:112%;font-weight:800;color:var(--red);line-height:1.1;margin-right:6px}
+@media(max-width:860px){.vpanel{grid-template-columns:minmax(0,1fr)}}
+/* signup */
+.sign{background:var(--inv);color:var(--invink)}
+.sign .two p{color:color-mix(in srgb,var(--invink) 72%,transparent)}
+form{display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-weight:600;margin-bottom:10px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:2px solid color-mix(in srgb,var(--invink) 30%,transparent);cursor:pointer}
+.opt:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.opt input{width:22px;height:22px;accent-color:var(--red);margin:0}
+.opt b{display:block;font-stretch:112%;font-size:19px}
+.opt span{font-size:14px;opacity:.75}
+.opt em{font-style:normal;font-size:14px;font-weight:600;opacity:.8;text-align:right}
+label.f{display:grid;gap:6px;font-weight:600}
+label.f input,label.f select,label.f textarea{font:16px Archivo,sans-serif;padding:12px 14px;min-height:48px;background:var(--bg);color:var(--ink);border:2px solid transparent}
+label.f textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:auto minmax(0,1fr)}.opt em{grid-column:2;text-align:left}}
+.small{font-size:13px;opacity:.7}
+#msg{padding:16px;font-weight:600;display:none}
+#msg.ok{display:block;background:var(--red);color:#fff}
+#msg.err{display:block;border:2px solid var(--red)}
+
+.sign .two p.price{color:var(--invink);font-size:18px;margin-bottom:6px}.price b{font-size:44px;font-stretch:112%;font-weight:800;color:var(--red);line-height:1.1;margin-right:6px}
+/* faq + footer */
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;font-size:18px;min-height:28px}
+details p{margin:10px 0 0;color:var(--grey)}
+footer{border-top:8px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;color:var(--grey);font-size:15px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>AI for Executives</a>
+    <div class="links"><a href="#why">Why now</a><a href="#curriculum">Curriculum</a><a href="#playbook">Your plan</a><a href="#venue">Dates and venues</a><a href="#faq">FAQ</a></div>
+    <a class="btn" href="#signup">Request a seat</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kick">AI for Executives · The one-day leadership intensive</p>
+      <h1>Lead the AI era. Don't watch it from behind.</h1>
+      <p class="lede">One immersive day for leaders who know AI will reshape their industry and refuse to be the last to find out how. You arrive with questions and leave with a clear point of view, hands-on confidence and a 90-day AI plan for your organisation.</p>
+      <div class="facts">
+        <div><b>1 day</b><span>In person, full immersion</span></div>
+        <div><b>20 seats</b><span>Senior leaders only</span></div>
+        <div><b>1 plan</b><span>Your 90-day AI roadmap</span></div>
+        <div><b>£1,250</b><span>London · R18,500 in South Africa</span></div>
+      </div>
+      <div class="cta"><a class="btn" href="#venue">Choose your city and date</a><a class="btn ghost" href="#curriculum">See the curriculum</a></div>
+    </div>
+    <svg class="art" viewBox="0 0 560 440" role="img" aria-label="Chart: AI capability rising exponentially while a typical organisation adopts it slowly, opening a widening gap">
+      <rect x="0" y="0" width="560" height="440" fill="var(--panel)"/>
+      <g font-family="Archivo,sans-serif" font-size="11" fill="var(--grey)">
+        <text x="24" y="38">The widening gap</text>
+        <text x="52" y="398">2023</text><text x="180" y="398">2025</text><text x="308" y="398">2027</text><text x="436" y="398">2030</text>
+      </g>
+      <g stroke="var(--line)" stroke-width="1"><path d="M52 380 H520"/><path d="M52 60 V380"/></g>
+      <path id="gap" d="M52 372 C220 360 330 300 400 200 S490 70 520 52 L520 300 C400 320 250 345 52 372 Z" fill="var(--red)" opacity=".14"/>
+      <path d="M52 372 C220 360 330 300 400 200 S490 70 520 52" fill="none" stroke="var(--red)" stroke-width="5"/>
+      <path d="M52 372 C250 345 400 320 520 300" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 6"/>
+      <g font-family="Archivo,sans-serif" font-weight="700" font-size="15">
+        <rect x="268" y="66" width="140" height="32" fill="var(--red)"/>
+        <text x="280" y="87" fill="#fff">AI capability</text>
+        <rect x="350" y="326" width="186" height="32" fill="var(--ink)"/>
+        <text x="362" y="347" fill="var(--bg)">Typical organisation</text>
+        <rect x="402" y="214" width="118" height="54" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+        <text x="414" y="238" fill="var(--ink)">The gap</text>
+        <text x="414" y="256" font-weight="400" font-size="12" fill="var(--grey)">where leaders win</text>
+      </g>
+      <circle cx="308" cy="322" r="8" fill="var(--red)"/>
+      <text x="296" y="348" text-anchor="end" font-family="Archivo,sans-serif" font-weight="700" font-size="13" fill="var(--ink)">You are here</text>
+    </svg>
+  </div>
+</header>
+
+<section class="band wave" id="why">
+  <div class="wrap two">
+    <div>
+      <h2>AI is redrawing every industry. Don't be the leader who is left behind.</h2>
+    </div>
+    <div>
+      <p>AI is no longer a technology project. It is changing how companies serve customers, make decisions, organise their people and compete, and it is moving faster than any shift most of us have led through. The gap between the organisations that act now and those that wait is widening every quarter.</p>
+      <p>Boards are asking for a plan. Competitors are already rebuilding their workflows. The leaders who thrive in the next five years will be the ones who understood AI early, used it themselves and set a bold direction. In one day, you can be one of them.</p>
+      <ul class="split">
+        <li><b>Left behind</b><span>Delegates AI to IT, waits for certainty, approves pilots that go nowhere and reads about competitors' results.</span></li>
+        <li class="on"><b>Leading the future</b><span>Sets the AI vision, backs the right bets, reshapes the organisation and turns disruption into advantage.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band strip">
+  <div class="wrap">
+    <div><span class="k">You will understand</span><h3>Where AI is really heading</h3><p>Reasoning models, agents and the AI-native company, explained without jargon or hype.</p></div>
+    <div><span class="k">You will experience</span><h3>AI in your own hands</h3><p>Use today's leading tools on real executive work, so your judgement comes from experience.</p></div>
+    <div><span class="k">You will decide</span><h3>Where to place your bets</h3><p>Find the use cases that matter, the risks to manage and what to stop doing.</p></div>
+    <div><span class="k">You will leave with</span><h3>A 90-day AI plan</h3><p>A personal roadmap you can take to your board and team on Monday morning.</p></div>
+  </div>
+</section>
+
+<section class="band" id="curriculum">
+  <div class="wrap">
+    <div class="head">
+      <h2>One day that changes how you lead</h2>
+      <p>The day runs 8:30 to 17:30, with closing drinks. Each session pairs a clear briefing with time to try, debate and apply it to your own organisation. No technical background is needed: just curiosity and a willingness to lead.</p>
+    </div>
+    <div id="days"></div>
+  </div>
+</section>
+
+<section class="band cap" id="playbook">
+  <div class="wrap">
+    <div>
+      <h2>Your playbook: a 90-day AI plan for your organisation</h2>
+      <p style="margin-top:20px">Every session of the day feeds one document: your organisation's AI plan. By 17:00 you will have chosen your vision, your first three use cases, the people who will lead them, the guardrails you need and what you will do in the first 90 days.</p>
+      <p>Before the day you complete a short <b>AI readiness diagnostic</b>. On the day you see where your organisation stands across five dimensions, and how you compare with the rest of the room.</p>
+      <p>You leave with a plan in your own words, refined with faculty and peers, and ready to present to your board, executive team or investors.</p>
+    </div>
+    <div class="rub">
+      <h3>The AI readiness diagnostic</h3>
+      <div id="rubric"></div>
+      <p style="margin-top:18px">Example profile. Your own scores arrive before the day, and the faculty use them to tailor the discussion.</p>
+      <div class="grades"><span>Explorer</span><span>Adopter</span><span>Scaler</span><span>AI-native</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="brief">
+  <div class="wrap">
+    <div class="head"><h2>What you leave with</h2><p>Five parts of one plan. Each is drafted during the day, in the session that covers it, so nothing is left as homework.</p></div>
+    <div class="pipe" id="pipe"></div>
+    <div class="spec">
+      <div><h3>What you are given</h3><ul>
+        <li>Your personal AI readiness report, benchmarked against your cohort</li>
+        <li>Access to leading AI assistants and agent tools for the day</li>
+        <li>A library of 50 proven AI use cases across functions and industries</li>
+        <li>A board-ready AI plan template and governance checklist</li>
+        <li>A curated reading list to stay ahead after the course</li>
+      </ul></div>
+      <div><h3>What you will be able to do</h3><ul>
+        <li>Explain clearly where AI is going and what it means for your market</li>
+        <li>Use AI confidently in your own daily work</li>
+        <li>Separate real opportunities from hype and vendor noise</li>
+        <li>Ask the right questions of your teams, vendors and board</li>
+        <li>Lead your people through the change with confidence</li>
+      </ul></div>
+      <div><h3>What you take home</h3><ul>
+        <li>Your 90-day AI plan</li>
+        <li>A prioritised portfolio of AI use cases</li>
+        <li>A one-page AI vision you can share with your organisation</li>
+        <li>A personal AI toolkit you used on the day</li>
+        <li>A network of peers leading the same change</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>From first day to first results</h2><p>The day is the start. We stay with you while your plan becomes reality.</p></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band" id="tutor" style="background:var(--panel)">
+  <div class="wrap two">
+    <div>
+      <h2>Your course lead</h2>
+      <div class="tutor">
+        <svg viewBox="0 0 140 170" role="img" aria-label="Portrait placeholder for Shaun Dippnall">
+          <rect width="140" height="170" fill="var(--red)"/>
+          <circle cx="70" cy="66" r="30" fill="#fff" opacity=".92"/>
+          <path d="M14 170c4-44 28-62 56-62s52 18 56 62z" fill="#fff" opacity=".92"/>
+          <text x="70" y="76" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="#e4002b">SD</text>
+        </svg>
+        <div>
+          <h3>Shaun Dippnall</h3>
+          <p class="sub" style="color:var(--grey);margin:4px 0 10px">Course lead</p>
+          <p>Shaun leads every cohort in person, from the opening briefing to the final commitments, and runs the follow-up strategy calls with each participant.</p>
+        </div>
+      </div>
+      <p class="note">Photo and full biography to be added.</p>
+      </div>
+    <div>
+      <h2>Teaching alongside Shaun</h2>
+      <p style="margin-top:20px;color:var(--grey)">Practitioners who have led AI change inside real organisations, drawn from these roles:</p>
+      <ul class="roles" style="margin-top:8px">
+        <li><b>AI strategy lead</b><span>Has taken AI from boardroom ambition to measurable results</span></li>
+        <li><b>AI engineer</b><span>Runs the hands-on sessions and shows what the technology can really do</span></li>
+        <li><b>AI governance specialist</b><span>Regulation, risk and the board's duties in the AI era</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="venue">
+  <div class="wrap">
+    <div class="head"><h2>Pick your city and date</h2><p>Four cohorts in early 2027: two in London, one in Cape Town and one in Johannesburg at Sandton Convention Centre. Select one to see where you would spend your day.</p></div>
+    <div class="pick" id="pick"></div>
+    <div class="vpanel">
+      <svg id="scene" viewBox="0 0 520 300" role="img" aria-label="Illustration of the selected venue's city"></svg>
+      <div>
+        <h3 id="vname"></h3>
+        <p id="vdates" style="color:var(--red);font-weight:600;margin:6px 0 10px"></p>
+        <p id="vdesc"></p>
+        <dl class="vd" id="vdl"></dl>
+        <p class="vprice"><b id="vprice"></b> per person</p>
+        <a class="btn" href="#signup">Request a seat on this date</a>
+        <p class="note">Venues and room details are provisional until each booking is confirmed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sign" id="signup">
+  <div class="wrap two">
+    <div>
+      <h2>Request your seat</h2>
+      <p style="margin-top:20px">Pick the date that suits you and leave your email. Seats are limited to 20 senior leaders per cohort, so we review each request and get back to you to confirm your place.</p>
+      <p class="price"><b id="sprice">£1,250</b> per person</p>
+      <p>The price covers the full day, your AI readiness diagnostic, meals and closing drinks at the venue, tool access on the day and a one-to-one follow-up strategy call. No payment is taken now. If your first choice is full, we will offer you the next date.</p>
+    </div>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>Choose your date</legend>
+        <div id="cohorts"></div>
+      </fieldset>
+      <div class="row2">
+        <label class="f">Full name<input id="name" name="name" autocomplete="name" required></label>
+        <label class="f">Work email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row2">
+        <label class="f">Company<input id="company" name="company" autocomplete="organization"></label>
+        <label class="f">Your role<select id="role" name="role">
+          <option value="">Select</option><option>CEO or managing director</option><option>Other C-suite executive</option><option>Board member or non-executive director</option><option>Senior leader or head of function</option><option>Founder or business owner</option><option>Other</option>
+        </select></label>
+      </div>
+      <label class="f">Anything we should know? (optional)<textarea id="notes" name="notes" placeholder="Your biggest AI question, accessibility needs, a second-choice date"></textarea></label>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <div><button class="btn" type="submit" id="go">Request my seat</button></div>
+      <p class="small">We only use your email to reply about this course.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <h2>Questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <b>AI for Executives</b>
+    <span>One-day in-person leadership course · 2027 cohorts</span>
+    <a href="#signup">Request a seat</a>
+  </div>
+</footer>
+
+<script>
+{
+const days=[
+ {t:"Lead the AI era",s:"From understanding where AI is going, to using it yourself, to deciding what your organisation will do about it.",
+  x:[["08:30","Arrival and breakfast","Meet the cohort and the faculty. Your AI readiness report is waiting at your seat.",0],
+     ["09:00","The AI frontier: what has changed and what is coming","Reasoning models, agents and multimodal AI in plain language. Where the technology will be in 2030, and why the next three years matter more than the last thirty.",0],
+     ["10:15","AI in your own hands","Use leading AI assistants and agents on real executive work: board papers, market analysis, customer insight and decisions. Feel the step change for yourself.",1],
+     ["11:30","Where the value is: reimagining your business","How AI is reshaping industries, business models and the economics of work. Find and prioritise the use cases that matter most to you.",1],
+     ["12:45","Lunch with your peers","Compare notes with leaders from other industries facing the same questions.",0],
+     ["13:45","The AI-native organisation","Agents as colleagues, new skills, new roles and the operating model of the future. How to bring your people with you, not leave them behind.",0],
+     ["14:45","Leading with trust: governance, risk and regulation","What boards must know, what regulators expect, and how to move fast without breaking trust with customers or staff.",0],
+     ["15:45","Build your 90-day AI plan","Turn the day into a plan: vision, first three bets, owners, guardrails and milestones, refined with faculty and peers.",1],
+     ["17:00","Commitments and close","Each leader shares one bold commitment with the room, followed by drinks.",0]],
+  ship:"End of the day: <em>a clear AI vision, hands-on confidence and a 90-day plan</em> you can act on the next morning."}
+];
+document.getElementById("days").innerHTML=days.map((d,i)=>`<article class="day"><div class="num">${i+1}<small>One day</small></div><div><h3>${d.t}</h3><p class="sub">${d.s}</p><ol class="sess">${d.x.map(r=>`<li${r[3]?' class="build"':''}><time>${r[0]}</time><div><b>${r[1]}</b><span>${r[2]}</span></div></li>`).join("")}</ol><div class="ship">${d.ship}</div></div></article>`).join("");
+
+const rub=[["Strategy and ambition",62],["Data and technology",48],["People and skills",35],["Governance and risk",54],["Pace of adoption",40]];
+document.getElementById("rubric").innerHTML=rub.map(r=>`<div class="bar"><div class="l"><span>${r[0]}</span><span>${r[1]} / 100</span></div><div class="t"><i style="width:${r[1]}%"></i></div></div>`).join("");
+
+const pipe=[["AI vision","A one-page statement of what AI will mean for your organisation, customers and people by 2030."],["Use-case portfolio","Your top opportunities, scored for value and feasibility, with your first three bets chosen."],["People and operating model","Who leads, which skills you need, and how teams and roles will change."],["Guardrails","The governance, risk controls and board oversight that let you move fast with confidence."],["90-day roadmap","Actions, owners, milestones and the measures that will show it is working."]];
+document.getElementById("pipe").innerHTML=pipe.map((x,i)=>`<div><small>Part ${i+1}</small><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+const tl=[["Before","Diagnostic","A 15-minute AI readiness diagnostic and a short pre-read."],["The day","In person","Eight sessions, three of them hands-on, ending with your plan."],["Within 2 weeks","Strategy call","A one-to-one call with the faculty to sharpen your plan."],["At 90 days","Alumni roundtable","Report back on progress with your cohort and set the next 90 days."]];
+document.getElementById("tl").innerHTML=tl.map(t=>`<div><span>${t[0]}</span><b>${t[1]}</b><span>${t[2]}</span></div>`).join("");
+
+const cohorts=[
+ {k:"lon-mar",city:"London",dates:"Thursday 11 March 2027",price:"£1,250",scene:"canal",v:"Canal-side studio, King's Cross",d:"A bright former warehouse on the Regent's Canal, with one long workshop room and a terrace for breaks.",travel:"5 minutes' walk from King's Cross St Pancras",extra:"closing drinks by the canal"},
+ {k:"cpt-mar",city:"Cape Town",dates:"Thursday 18 March 2027",price:"R18,500",scene:"cape",v:"Harbourside loft, V&amp;A Waterfront",d:"A top-floor workspace above the working harbour, with Table Mountain behind you.",travel:"About 25 minutes by car from Cape Town International",extra:"closing drinks on the waterfront"},
+ {k:"jnb-apr",city:"Johannesburg",dates:"Thursday 15 April 2027",price:"R18,500",scene:"joburg",v:"Sandton Convention Centre, Johannesburg",d:"A private suite at Sandton Convention Centre on Maude Street, in the middle of Sandton's financial district.",travel:"A short walk from Sandton Gautrain station",extra:"closing drinks on Nelson Mandela Square"},
+ {k:"lon-apr",city:"London",dates:"Thursday 22 April 2027",price:"£1,250",scene:"city",v:"Historic hall, City of London",d:"A panelled hall in the Square Mile, a short walk from Bank and the heart of the City.",travel:"5 minutes from Bank and Monument stations",extra:"closing drinks in the hall"}
+];
+const I='fill="var(--ink)"',R='fill="var(--red)"',sky='<rect width="520" height="300" fill="var(--panel)"/>',bx=(x,y,w,h,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${I} opacity="${o||1}"/>`;
+const scenes={
+ canal:()=>sky+`<circle cx="430" cy="70" r="34" ${R}/>`+[60,100,140,180,220].map(x=>bx(x,80,5,130)).join("")+[80,120,160].map(y=>bx(60,y,165,5)).join("")+`<path d="M250 210V130l30-20v20l30-20v20l30-20v20l30-20v20l30-20v100z" ${I} opacity=".85"/>`+bx(0,210,520,8)+bx(0,218,520,82,.15)+`<rect x="120" y="230" width="170" height="22" ${R}/>`+bx(140,216,110,14)+bx(310,262,90,3,.4)+bx(40,274,70,3,.4),
+ city:()=>sky+`<circle cx="230" cy="62" r="30" ${R}/><path d="M60 210v-60h20a40 40 0 0 1 80 0h20v60z" ${I}/>`+bx(116,92,8,20)+bx(200,140,60,70,.5)+`<path d="M290 210V120c0-50 25-82 30-82s30 32 30 82v90z" ${I}/>`+bx(372,90,60,120,.7)+bx(444,130,46,80,.5)+bx(0,210,520,90,.15)+`<rect y="236" width="520" height="10" ${R}/>`+[60,190,320,450].map(x=>bx(x,246,12,54)).join(""),
+ cape:()=>sky+`<circle cx="90" cy="64" r="32" ${R}/><path d="M0 220l60-92 50 92z" ${I} opacity=".5"/><path d="M40 220l80-100h230l20 14 50 86z" ${I} opacity=".85"/><path d="M400 220l50-82h16l54 82z" ${I} opacity=".55"/>`+bx(0,220,520,80,.15)+`<path d="M200 248h120l-14 20h-92z" ${R}/>`+bx(258,204,4,44)+`<path d="M266 208l40 36h-40z" fill="var(--bg)"/>`+bx(60,276,80,3,.4)+bx(360,262,90,3,.4),
+ joburg:()=>sky+`<circle cx="260" cy="170" r="76" ${R}/>`+bx(40,150,50,90,.5)+bx(100,120,44,120,.85)+bx(150,170,60,70,.6)+bx(236,50,8,190)+bx(226,84,28,22)+`<path d="M272 240V112a25 12 0 0 1 50 0v128z" ${I}/>`+bx(336,130,50,110,.85)+bx(394,160,70,80,.55)+bx(470,140,40,100,.7)+bx(0,240,520,60,.15)
+};
+const $=i=>document.getElementById(i);
+$("pick").innerHTML=cohorts.map(c=>`<button type="button" data-k="${c.k}" aria-pressed="false"><b>${c.city}</b><span>${c.dates}</span><span>${c.price}</span></button>`).join("");
+$("cohorts").innerHTML=cohorts.map(c=>`<label class="opt"><input type="radio" name="cohort" id="c-${c.k}" value="${c.k}"><div><b>${c.city}</b><span>${c.dates} · ${c.v}</span></div><em>${c.price}</em></label>`).join("");
+const sel=k=>{const c=cohorts.find(x=>x.k===k)||cohorts[0];
+  $("pick").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===c.k));
+  $("c-"+c.k).checked=true;
+  $("scene").innerHTML=scenes[c.scene]()+`<text x="16" y="286" font-family="Archivo,sans-serif" font-weight="800" font-size="20" fill="var(--ink)">${c.city}</text>`;
+  $("vname").innerHTML=c.v;$("vdates").textContent=c.city+" · "+c.dates;$("vdesc").textContent=c.d;$("vprice").textContent=c.price;$("sprice").textContent=c.price;
+  $("vdl").innerHTML=[["Getting there",c.travel],["Space","Private workshop room for 20, breakout areas"],["Included","Breakfast, lunch, all-day coffee and "+c.extra],["Kit","Bring a laptop or tablet; AI tool access is provided"]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")};
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sel(b.dataset.k)});
+$("cohorts").addEventListener("change",e=>sel(e.target.value));
+sel(cohorts[0].k);
+
+const faqs=[["Do I need a technical background?","No. The course is designed for leaders, not engineers. The hands-on sessions are guided, and faculty sit with you throughout."],["Why only one day?","Because executives need clarity and a plan, not a semester. The day is intense and practical, and the diagnostic beforehand and strategy call afterwards make sure it turns into action."],["What does it cost?","£1,250 per person for the London cohorts and R18,500 per person for the South African cohorts. That covers the day, your AI readiness diagnostic, meals and drinks at the venue, tool access and a one-to-one follow-up strategy call. We provide an invoice and a certificate of attendance."],["Can I bring my leadership team?","Yes. Many organisations send two or three leaders together so they build the plan as a team. Mention it in your request and we will hold seats together."],["Will we discuss my company's confidential plans?","Only as much as you choose. All discussions are held under the Chatham House Rule, and your plan stays yours."]];
+document.getElementById("faqs").innerHTML=faqs.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+
+// sign-up: requests are POSTed as JSON to FORM_ENDPOINT (see README.md)
+const FORM_ENDPOINT="";
+const f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
+const say=(t,k)=>{msg.textContent=t;msg.className=k};
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=f.name.value.trim(),email=f.email.value.trim(),cohort=(f.querySelector("input[name=cohort]:checked")||{}).value;
+  if(!cohort)return say("Please choose a date.","err");
+  if(!name)return say("Please add your name.","err");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return say("Please enter a valid email address so we can get back to you.","err");
+  if(!FORM_ENDPOINT)return say("Sign-up is not connected yet. Set FORM_ENDPOINT in index.html (see README.md).","err");
+  const co=cohorts.find(c=>c.k===cohort);
+  go.disabled=true;go.textContent="Sending…";
+  try{
+    const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name,email,cohort:co.city+", "+co.dates,price:co.price,company:f.company.value.trim(),role:f.role.value,notes:f.notes.value.trim()})});
+    if(!res.ok)throw new Error(res.status);
+    say(`Thanks, ${name}. Your request for ${co.city} on ${co.dates} is in. We'll email ${email} to let you know if you can make it.`,"ok");
+    f.reset();sel(cohort);
+  }catch(err){say("Sorry, your request couldn't be sent. Please try again in a moment.","err")}
+  go.disabled=false;go.textContent="Request my seat";
+});
+}
+</script>
+</body>
+</html>

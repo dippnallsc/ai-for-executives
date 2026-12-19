@@ -1,0 +1,7 @@
+services:
+  - type: web
+    runtime: static
+    name: ai-for-executives
+    buildCommand: ""
+    staticPublishPath: .
+    autoDeploy: true
