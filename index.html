@@ -467,8 +467,8 @@ sel(cohorts[0].k);
 const faqs=[["Do I need a technical background?","No. The course is designed for leaders, not engineers. The hands-on sessions are guided, and faculty sit with you throughout."],["Why only one day?","Because executives need clarity and a plan, not a semester. The day is intense and practical, and the diagnostic beforehand and strategy call afterwards make sure it turns into action."],["What does it cost?","£1,250 per person for the London cohorts and R18,500 per person for the South African cohorts. That covers the day, your AI readiness diagnostic, meals and drinks at the venue, tool access and a one-to-one follow-up strategy call. We provide an invoice and a certificate of attendance."],["Can I bring my leadership team?","Yes. Many organisations send two or three leaders together so they build the plan as a team. Mention it in your request and we will hold seats together."],["Will we discuss my company's confidential plans?","Only as much as you choose. All discussions are held under the Chatham House Rule, and your plan stays yours."]];
 document.getElementById("faqs").innerHTML=faqs.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
 
-// sign-up: requests are POSTed as JSON to FORM_ENDPOINT (see README.md)
-const FORM_ENDPOINT="";
+// sign-up: each request is emailed to support@ai-for-executives.academy through FormSubmit (see README.md)
+const FORM_ENDPOINT="https://formsubmit.co/ajax/support@ai-for-executives.academy";
 const f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
 const say=(t,k)=>{msg.textContent=t;msg.className=k};
 f.addEventListener("submit",async e=>{
@@ -481,8 +481,9 @@ f.addEventListener("submit",async e=>{
   const co=cohorts.find(c=>c.k===cohort);
   go.disabled=true;go.textContent="Sending…";
   try{
-    const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name,email,cohort:co.city+", "+co.dates,price:co.price,company:f.company.value.trim(),role:f.role.value,notes:f.notes.value.trim()})});
-    if(!res.ok)throw new Error(res.status);
+    const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:`Seat request: ${name}, ${co.city} on ${co.dates}`,_template:"table",_replyto:email,_captcha:"false",name,email,company:f.company.value.trim(),role:f.role.value,city:co.city,date:co.dates,venue:co.v.replace(/&amp;/g,"&"),price:co.price,notes:f.notes.value.trim()})});
+    const out=await res.json().catch(()=>({}));
+    if(!res.ok||String(out.success)!=="true")throw new Error(out.message||res.status);
     say(`Thanks, ${name}. Your request for ${co.city} on ${co.dates} is in. We'll email ${email} to let you know if you can make it.`,"ok");
     f.reset();sel(cohort);
   }catch(err){say("Sorry, your request couldn't be sent. Please try again in a moment.","err")}
