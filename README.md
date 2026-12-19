@@ -34,7 +34,7 @@ the diagnostic example is `rub`, and the FAQ is `faqs`.
 ## Before going live
 
 - Confirm prices (£1,250 and R18,500 are placeholders) and whether they include VAT.
-- Replace the course lead placeholder portrait and add the full biography.
+- Replace the course lead placeholder portrait with a photo.
 - Confirm venues and dates: only Sandton Convention Centre is named; the others
   are placeholder descriptions, and none are booked.
 - Connect the sign-up form.
