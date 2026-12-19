@@ -4,9 +4,10 @@ One-page marketing website for the AI for Executives course: a one-day, in-perso
 leadership intensive where senior leaders learn where AI is heading, use it
 themselves and leave with a 90-day AI plan for their organisation.
 
-The whole site is a single file, `index.html`, with no build step. Fonts load from
-Google Fonts; everything else is inline. It shares its look and feel with the
-AI for Actuaries site.
+The site is two pages with no build step: `index.html` (the course) and
+`future-of-work.html` (an interactive briefing on how AI is changing work, linked as
+"Future of work" in the navigation). Fonts load from Google Fonts; everything else
+is inline. It shares its look and feel with the AI for Actuaries site.
 
 ## Preview locally
 

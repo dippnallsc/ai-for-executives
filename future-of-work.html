@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Future of Work | AI for Executives</title>
+<meta name="description" content="How AI is changing work and the professions, how fast it is advancing, and what the models can already do. An interactive briefing for leaders from AI for Executives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,700;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--bg2:#161616;--ink:#f2f2f2;--grey:#a3a3a3;--line:#2c2c2c;--red:#e4002b;--brick:#e4002b;--stone:#f3f3f3;--f:Archivo,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.04;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.9vw,68px)}
+h2{font-size:clamp(32px,4.6vw,60px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--red);color:#fff;font:600 16px var(--f);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#b80023}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.kick{font-weight:700;color:var(--red);margin:0 0 16px}
+.lede{font-size:clamp(18px,1.7vw,22px);color:var(--grey)}
+.src{font-size:13px;color:var(--grey);margin:0}
+.src a{text-underline-offset:2px}
+.red{color:var(--red)}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(11,11,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{font:800 clamp(16px,2vw,20px) var(--f);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:14px;height:14px;background:var(--red);display:block;flex:none}
+nav .links{display:flex;gap:20px}
+nav .links a{text-decoration:none;color:var(--grey);font-weight:600}
+nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 14px}
+@media(max-width:860px){nav .links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,900px);display:grid;align-items:center;overflow:hidden;padding-block:clamp(48px,7vw,96px) clamp(120px,14vw,200px)}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;width:100%}
+.hero h1 span{display:block}.hero h1 span+span{margin-top:.18em}
+.hero .lede{margin:26px 0 30px;max-width:56ch;color:#d4d4d4}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tick{margin-top:38px;display:inline-grid;gap:2px;border-left:4px solid var(--red);padding:4px 0 4px 16px}
+.tick b{font:800 clamp(34px,5.4vw,68px)/1.05 var(--f);color:var(--red);font-variant-numeric:tabular-nums}
+.tick span{font-size:14px;color:var(--grey);max-width:44ch}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:clamp(90px,12vw,170px);pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:drift 16s linear infinite}
+.waves svg+svg{animation-duration:26s;animation-direction:reverse;opacity:.55}
+.waves svg+svg+svg{animation-duration:38s;opacity:1}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* stat tiles */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid>*{background:var(--bg);padding:22px}
+.tile small{display:block;font-weight:700;color:var(--red);font-size:14px;margin-bottom:10px}
+.tile b{display:block;font:800 clamp(38px,4.4vw,58px)/1 var(--f)}
+.tile i{display:block;font-style:normal;font-weight:600;margin:6px 0 0}
+.tile svg{display:block;width:100%;height:56px;margin:14px 0}
+.tile path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease-out}
+.in .tile path,.tile.in path{stroke-dashoffset:0}
+.tile p{font-size:14.5px;color:var(--grey);margin:0 0 8px}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.head p{color:var(--grey);margin:0}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+
+.mult{background:var(--red);color:#fff}
+.mult h2{font-size:clamp(38px,6.4vw,92px)}
+.mult h2 span{color:#0b0b0b}
+.mult p{color:#fff;margin:18px 0 0;font-size:clamp(17px,1.6vw,20px)}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.caps>*{background:var(--bg)}
+.tabs{display:grid;align-content:start}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;min-height:56px}
+.tabs button b{font-weight:700}
+.tabs button em{font-style:normal;font-weight:800;color:var(--grey)}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.tabs button[aria-selected=true] em{color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.cap{padding:clamp(22px,4vw,48px);display:grid;align-content:center;gap:10px;min-height:340px}
+.cap .big{font:800 clamp(64px,11vw,150px)/.9 var(--f);color:var(--red)}
+.cap h3{font-size:clamp(24px,2.8vw,34px)}
+.cap p{color:#d4d4d4;margin:0;max-width:56ch}
+.flag{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--line);padding:3px 10px;color:var(--grey);justify-self:start}
+@media(max-width:820px){.caps{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{grid-template-columns:minmax(0,1fr)}.cap{min-height:0}}
+
+/* horizon */
+.hz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hz{grid-template-columns:minmax(0,1fr)}}
+#chart{width:100%;height:clamp(300px,42vw,460px);display:block;background:var(--bg2);border:1px solid var(--line)}
+.read small{color:var(--grey);font-weight:600}
+.read .when{font:800 24px var(--f);margin:2px 0 14px}
+.read .how{font:800 clamp(40px,5.6vw,72px)/1 var(--f);color:var(--red)}
+.read .like{font-weight:600;margin:10px 0 22px;min-height:3.2em}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--grey);margin-bottom:14px}
+
+/* professions */
+.prof{background:var(--stone);color:#0b0b0b}
+.prof .lede,.prof .head p,.prof .src{color:#6b6b6b}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pills button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;font-weight:700;box-shadow:inset 0 0 0 2px #0b0b0b}
+.pills button[aria-pressed=true]{background:#0b0b0b;color:#fff}
+.pills button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#0b0b0b;border:1px solid #0b0b0b}
+.cols>div{background:#fff;padding:22px}
+.cols>div:first-child{background:var(--brick);color:#fff}
+.cols>div:last-child{background:#0b0b0b;color:#fff}
+.cols h3{margin-bottom:12px}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:8px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.blunt{background:#0b0b0b;color:#fff;padding:clamp(22px,3.6vw,40px);margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 40px;align-items:center}.blunt h3{font-size:clamp(26px,3.2vw,40px);line-height:1.05}.blunt p{margin:0;color:#f3f3f3;max-width:none}@media(max-width:820px){.blunt{grid-template-columns:minmax(0,1fr)}}
+.prof .grid{background:#0b0b0b;border-color:#0b0b0b;margin-top:40px}
+.prof .grid>*{background:var(--stone)}
+.prof .tile small{color:var(--brick)}
+.prof .tile p{color:#6b6b6b}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bars div{display:grid;grid-template-columns:76px minmax(0,1fr) 46px;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.bars u{display:block;height:14px;background:rgba(17,17,17,.12);text-decoration:none}
+.bars u i{display:block;height:100%;background:var(--brick);width:0;transition:width 1.2s ease-out}
+.in .bars u i{width:var(--w)}
+
+/* when */
+.years{position:relative;margin-top:36px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.years span{padding-top:10px;font-weight:600;color:var(--grey)}
+.mark{position:absolute;top:-64px;transform:translateX(-50%);text-align:center;font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap}
+.mark::after{content:"";display:block;width:14px;height:14px;background:var(--red);margin:8px auto 0}
+.mark small{display:block;color:var(--grey);font-weight:600}
+.win{position:absolute;top:-2px;height:10px;background:var(--red);opacity:.9}
+
+.end{background:var(--red);color:#fff;text-align:left}
+.end h2{font-size:clamp(36px,6vw,84px)}
+.end h2 span{color:#0b0b0b}
+.end p{color:#fff;font-size:clamp(17px,1.6vw,21px);margin:22px 0 28px}
+.end .btn{background:#0b0b0b}.end .btn:hover{background:#2a2a2a}
+.end .btn.ghost{background:transparent}
+footer{border-top:1px solid var(--line)}
+footer h3{margin-bottom:12px}
+footer ol{margin:0;padding-left:20px;columns:2 320px;column-gap:48px;font-size:14px;color:var(--grey)}
+footer li{margin-bottom:8px;break-inside:avoid}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.waves svg{animation:none}.tile path{transition:none;stroke-dashoffset:0}.bars u i{transition:none;width:var(--w)}}
+h1,h2,h3,.logo,.tile b,.cap .big,.read .how,.read .when,.tick b{font-stretch:112%}.cap .big{font-stretch:125%}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i></i>AI for Executives</a>
+  <div class="links"><a href="index.html">The course</a><a href="future-of-work.html" aria-current="page">Future of work</a><a href="index.html#curriculum">Curriculum</a><a href="index.html#venue">Dates and venues</a></div>
+  <a class="btn" href="index.html#signup">Request a seat</a>
+</div></nav>
+
+<header class="hero band" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="kick">The future of work · December 2026</p>
+    <h1><span>AI is moving to the centre of every organisation.</span><span class="red">Lead it, or be left behind.</span></h1>
+    <p class="lede">Every function is being rewired. Routine work is being automated, companies are reorganising around AI, and the leaders who win will be the ones who decide where it goes, how it is governed and how their people work with it. You cannot lead a transformation you do not understand.</p>
+    <div class="cta"><a class="btn" href="#professions">How work is changing</a><a class="btn ghost" href="#inputs">What is driving it</a></div>
+    <div class="tick"><b id="tick">$0</b><span>Spent on AI data centres and chips by the tech giants since you opened this page, at the $700 billion a year they plan for 2026. That is about $22,000 every second.</span></div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 2400 170" preserveAspectRatio="none"><path fill="#5c0011" d="M0 80 C200 20 400 140 600 80 S1000 20 1200 80 S1600 140 1800 80 S2200 20 2400 80 V170 H0Z"/></svg>
+    <svg viewBox="0 0 2400 170" preserveAspectRatio="none"><path fill="#a0001e" d="M0 100 C150 50 450 150 600 100 S1050 50 1200 100 S1650 150 1800 100 S2250 50 2400 100 V170 H0Z"/></svg>
+    <svg viewBox="0 0 2400 170" preserveAspectRatio="none"><path fill="#e4002b" d="M0 130 C200 95 400 165 600 130 S1000 95 1200 130 S1600 165 1800 130 S2200 95 2400 130 V170 H0Z"/></svg>
+  </div>
+</header>
+
+<section class="band prof" id="professions">
+  <div class="wrap">
+    <div class="head"><h2>Work is being re-divided, role by role</h2><p>Work is not ending. It is being split in a new place: between the tasks AI now does, and the judgement, trust and accountability that stay with people. That includes your own job. Pick a role.</p></div>
+    <div class="pills" id="pills"></div>
+    <div class="cols" id="cols"></div>
+    <p class="src" style="margin-top:12px">Our own summary of where each role is heading, for illustration.</p>
+    <div class="blunt"><h3>The right-hand column is the job that is left.</h3><p>Every item in it depends on understanding what AI can do, where it goes wrong and how to govern it. A leader who cannot do that cannot set the strategy, cannot judge the risk and cannot take their people with them. That is the leadership gap this decade will be decided on.</p></div>
+
+    <div class="grid" id="jobs"></div>
+    <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,64px);margin-top:48px">
+      <div>
+        <h3>The Big Four now advertise more AI jobs than audit jobs</h3>
+        <p style="margin-top:10px">Share of Big Four job adverts in English-speaking countries, 2025.</p>
+        <div class="bars"><div><span>AI roles</span><u><i style="--w:100%"></i></u><span>~7%</span></div><div><span>Audit</span><u><i style="--w:42%"></i></u><span>&lt;3%</span></div></div>
+        <p class="src" style="margin-top:12px">AI's share has more than tripled since 2022. Financial Times analysis of 50,000 job listings.</p>
+      </div>
+      <div>
+        <h3>And they are hiring fewer graduates</h3>
+        <p style="margin-top:10px">Cut in UK graduate and school-leaver intake, 2023 to 2024.</p>
+        <div class="bars"><div><span>KPMG</span><u><i style="--w:100%"></i></u><span>29%</span></div><div><span>Deloitte</span><u><i style="--w:62%"></i></u><span>18%</span></div><div><span>EY</span><u><i style="--w:38%"></i></u><span>11%</span></div><div><span>PwC</span><u><i style="--w:21%"></i></u><span>6%</span></div></div>
+        <p class="src" style="margin-top:12px">As reported by HRreview, June 2025.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mult">
+  <div class="wrap">
+    <p style="font-weight:700;margin:0 0 14px">Why is work changing this fast?</p>
+    <h2>These curves do not add. <span>They multiply.</span></h2>
+    <p>Cheaper chips train bigger models. Bigger models write better algorithms. Better algorithms need fewer chips. Every doubling lands on top of all the others.</p>
+  </div>
+</section>
+
+<section class="band" id="inputs">
+  <div class="wrap">
+    <div class="head"><h2>Six exponentials, compounding at once</h2><p>The raw ingredients of AI are each improving faster than Moore's Law ever did. None of this is hype. It is arithmetic.</p></div>
+    <div class="grid" id="inp" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"></div>
+  </div>
+</section>
+
+<section class="band" id="models" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>What the models can already do</h2><p>In about five years these systems went from party trick to matching or beating the best human specialists in one field after another. Pick a field.</p></div>
+    <div class="caps">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Fields"></div>
+      <div class="cap" id="cap" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="horizon">
+  <div class="wrap">
+    <div class="head"><h2>How much of a job can AI do on its own?</h2><p>The research group METR measures the length of task an AI can finish unaided, half the time. In November 2026 that was about 27 hours, and it has been doubling roughly every 3.6 months. Drag the slider to look ahead.</p></div>
+    <div class="hz">
+      <svg id="chart" role="img" aria-label="Chart of the length of task AI can complete on its own, on a log scale, rising from about an hour in early 2025 to 27 hours in November 2026, with the trend projected forward"></svg>
+      <div class="read">
+        <small>If the trend holds, by</small>
+        <div class="when" id="when"></div>
+        <div class="how" id="how"></div>
+        <p class="like" id="like"></p>
+        <label for="mo" class="src" style="display:block;margin-bottom:2px">Months from now</label>
+        <input type="range" id="mo" min="0" max="30" step="1" value="8">
+        <div class="ends"><span>Today</span><span>+30 months</span></div>
+        <p class="src">A projection, not a promise. METR's tasks are software tasks at 50% reliability, the confidence range is wide, and curves can bend. The business comparisons show the size of each task, not a measured result.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="when">
+  <div class="wrap">
+    <div class="head"><h2>The people building it say: this decade</h2><p>The leaders of the major AI labs have each said publicly when they expect AI that matches humans at most intellectual work. They have an interest in saying so, and they are also the closest to the work.</p></div>
+    <div style="padding-top:80px">
+      <div class="years">
+        <div class="win" style="left:0;width:66.6%"></div>
+        <div class="mark" style="left:5%">Amodei<small>Anthropic · ~2027</small></div>
+        <div class="mark" style="left:36%">Hassabis<small>DeepMind · 2028 to 2030</small></div>
+        <div class="mark" style="left:62%">Musk<small>xAI · 2030 to 2031</small></div>
+        <span>2027</span><span>2028</span><span>2029</span><span>2030</span><span>2031</span><span>2032</span>
+      </div>
+    </div>
+    <p class="src" style="margin-top:24px">Predictions from public statements in 2025 and 2026, not certainties.</p>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <h2>AI will be at the centre of your organisation. <span>Make sure you are the one leading it.</span></h2>
+    <p>The leaders who thrive will be the ones who understand AI first-hand and act before their competitors do. Our one-day intensive in London, Cape Town and Johannesburg gets you there, hands-on, with no technical background needed, and you leave with a 90-day AI plan.</p>
+    <div class="cta"><a class="btn" href="index.html">See the course</a><a class="btn ghost" href="index.html#signup">Request a seat</a></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <h3>Sources</h3>
+    <ol>
+      <li>Stanford HAI, <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index Report 2026</a> and AI Index Report 2025 (inference prices, adoption, data-centre power, developer employment), with figures as summarised by <a href="https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-AI-check-out-these-charts">MIT Technology Review</a>.</li>
+      <li>METR, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 capability update</a> (27-hour time horizon; doubling about every 3.6 months, 95% range 2.1 to 4.9).</li>
+      <li>Epoch AI, <a href="https://epoch.ai/trends/compute">Trends in AI</a> (training compute growing 5× a year) and "The Plunging Price of Thought", September 2026.</li>
+      <li>Ho et al., "Algorithmic Progress in Language Models", NeurIPS 2024 (compute needed for a fixed capability halves about every 8 months).</li>
+      <li>Reuters, as reported by <a href="https://finance.yahoo.com/sectors/technology/articles/hyperscalers-hit-700-billion-2026-111243744.html">Yahoo Finance</a> (hyperscaler spending plans above $700 billion for 2026).</li>
+      <li>Jimenez et al., SWE-bench, ICLR 2024; Google DeepMind, International Mathematical Olympiad 2025; AlphaFold and the 2024 Nobel Prize in Chemistry; Merchant et al., Nature 2023 (GNoME); Price et al., Nature 2024 (GenCast).</li>
+      <li>Anthropic, Claude Fable 5.2 announcement and model card, 9 November 2026. Self-reported; external replication pending.</li>
+      <li>World Economic Forum, <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">Future of Jobs Report 2025</a>; IMF, "Gen-AI: Artificial Intelligence and the Future of Work", January 2024.</li>
+      <li>Financial Times analysis, as reported by <a href="https://www.irishtimes.com/business/2026/05/19/big-four-post-more-job-ads-for-ai-specialists-than-auditors/">The Irish Times</a>, May 2026; <a href="https://hrreview.co.uk/hr-news/recruitment/big-four-slash-graduate-hiring-ai-takes-junior-tasks/382529">HRreview</a>, June 2025.</li>
+    </ol>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// ---------- six exponentials
+const up="M4 52 C120 50 220 44 296 4", down="M4 4 C80 44 180 50 296 52";
+const inp=[
+ ["Compute price","280×","cheaper in two years",down,"$20 → $0.07 per million tokens for GPT-3.5-level answers, Nov 2022 to Oct 2024.","Stanford AI Index 2025"],
+ ["Price of thought","−47%","every quarter",down,"The cost of a fixed level of AI performance fell about 13× a year over 18 months.","Epoch AI, Sep 2026"],
+ ["Training data","50×","more text in four years",up,"300 billion → 15 trillion tokens read in training, GPT-3 (2020) to Llama 3 (2024).","Brown et al. 2020; Meta 2024"],
+ ["Working memory","~1,000×","more context in four years",up,"2,048 → 2 million tokens held in mind at once: a paragraph then, a filing cabinet now.","OpenAI 2020; Google 2024"],
+ ["Algorithms","½","the compute, every 8 months",down,"Smarter methods halve the computing needed for the same result, about 3× faster than Moore's Law.","Ho et al., NeurIPS 2024"],
+ ["Cloud and chips","5×","more training compute a year",up,"Tech giants plan to spend over $700 billion on AI infrastructure in 2026. AI data centres now draw 29.6 gigawatts.","Epoch AI; Reuters; AI Index 2026"]];
+$("inp").innerHTML=inp.map(x=>`<div class="tile"><small>${x[0]}</small><b>${x[1]}</b><i>${x[2]}</i><svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="${x[3]}"/></svg><p>${x[4]}</p><p class="src">${x[5]}</p></div>`).join("");
+
+// ---------- capabilities
+const caps=[
+ ["Software","~100%","Fixing real software bugs","When the SWE-bench test launched in October 2023, the best AI fixed 1.96% of real GitHub issues. Top scores went from about 60% in 2024 to almost 100% in 2025.","Stanford AI Index 2026",0],
+ ["Mathematics","35/42","Gold at the Maths Olympiad","In 2025 an AI system reached gold-medal standard at the International Mathematical Olympiad, marked by the official judges to the same criteria as the students.","Google DeepMind, July 2025",0],
+ ["Biology","200M","Protein structures predicted","Science knew about 360,000 protein shapes after decades of lab work. AlphaFold predicted 200 million. Its makers shared the 2024 Nobel Prize in Chemistry.","DeepMind; Nobel Committee 2024",0],
+ ["Materials","2.2M","New crystal structures","An AI system proposed 2.2 million new materials. 736 have already been made independently in outside laboratories.","Merchant et al., Nature 2023",0],
+ ["Weather","97.2%","Of forecasts beaten","GenCast outperformed the world's best physics-based forecasting system on 97.2% of the targets tested.","Price et al., Nature 2024",0],
+ ["Proof","30 hrs","Fermat's Last Theorem, formalised","A thousand coordinated AI agents produced a machine-checkable proof in 30 hours. The earlier effort took 11 days with human guidance.","Anthropic, Claude Fable 5.2, Nov 2026",1],
+ ["Engineering","8 days","A working operating system","More than a thousand AI agents, running around the clock, built a bootable operating system from scratch: kernel, drivers, file storage and windows.","Anthropic, Claude Fable 5.2, Nov 2026",1],
+ ["Office work","89.3%","Using a computer like a person","Operating ordinary desktop software by screen, mouse and keyboard, the newest public model completes 89.3% of benchmark tasks.","Anthropic, Claude Fable 5.2, Nov 2026",1]];
+let ci=0;
+const showCap=i=>{ci=i;const c=caps[i];
+  document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  $("cap").innerHTML=`<div class="big">${c[1]}</div><h3>${c[2]}</h3><p>${c[3]}</p><p class="src">${c[4]}</p>${c[5]?'<span class="flag">Reported by the developer; not yet independently replicated</span>':''}`};
+$("tabs").innerHTML=caps.map((c,i)=>`<button role="tab" id="tab${i}" data-i="${i}"><b>${c[0]}</b><em>${c[1]}</em></button>`).join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){auto=false;showCap(+b.dataset.i)}});
+$("tabs").addEventListener("keydown",e=>{const d=/Down|Right/.test(e.key)?1:/Up|Left/.test(e.key)?-1:0;if(!d)return;e.preventDefault();auto=false;showCap((ci+d+caps.length)%caps.length);$("tab"+ci).focus()});
+let auto=!still;showCap(0);
+setInterval(()=>{if(auto&&capSeen&&!document.hidden)showCap((ci+1)%caps.length)},3800);
+let capSeen=false;
+
+// ---------- horizon chart
+const H0=27,DBL=3.61,LO=4.94,HI=2.08,X0=-22,X1=30,Y0=Math.log10(.6),Y1=Math.log10(30000);
+const past=[[-21,1],[-19,2.02],[-18,1.68],[-15,3.57],[-12,5.33]]; // METR-measured frontier models, 2025 (hours)
+const refs=[[8,"A working day","a board paper"],[40,"A working week","a full competitor and market review"],[170,"A working month","a market-entry study"],[2000,"A working year","a business transformation programme"]];
+const hz=m=>H0*2**(m/DBL);
+const fmtH=h=>h<40?Math.round(h)+" hours":h<170?(h/40).toFixed(1).replace(".0","")+" working weeks":h<2000?(h/170).toFixed(1).replace(".0","")+" working months":(h/2000).toFixed(h<20000?1:0).replace(".0","")+" working years";
+const svg=$("chart"),mo=$("mo");
+function draw(){
+  const W=svg.clientWidth,Ht=svg.clientHeight;if(!W)return;
+  const L=W<520?44:150,R=16,T=18,B=34,x=m=>L+(m-X0)/(X1-X0)*(W-L-R),y=h=>Ht-B-(Math.log10(h)-Y0)/(Y1-Y0)*(Ht-T-B),m=+mo.value,sm=W<520;
+  let s=`<rect x="${x(0)}" y="${T}" width="${W-R-x(0)}" height="${Ht-T-B}" fill="#e4002b" opacity=".05"/>`;
+  refs.forEach(r=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(r[0])}" y2="${y(r[0])}" stroke="#2c2c2c"/><text x="${L-8}" y="${y(r[0])+4}" text-anchor="end" font-size="12" fill="#a3a3a3">${sm?(r[0]>=2000?"1 yr":r[0]>=170?"1 mo":r[0]>=40?"1 wk":"1 day"):r[1]}</text>`});
+  s+=`<text x="${L-8}" y="${y(1)+4}" text-anchor="end" font-size="12" fill="#a3a3a3">${sm?"1 hr":"One hour"}</text><line x1="${L}" x2="${W-R}" y1="${y(1)}" y2="${y(1)}" stroke="#2c2c2c"/>`;
+  [[-22,"2025"],[-10,"2026"],[2,"2027"],[14,"2028"],[26,"2029"]].forEach(t=>{s+=`<text x="${x(t[0])}" y="${Ht-12}" font-size="12" fill="#a3a3a3">${t[1]}</text>`});
+  const cl=h=>Math.min(h,10**Y1);
+  s+=`<path d="M${x(0)} ${y(H0)} L${x(X1)} ${y(cl(H0*2**(X1/HI)))} L${x(X1)} ${y(H0*2**(X1/LO))}Z" fill="#e4002b" opacity=".16"/>`;
+  s+=`<line x1="${x(-21)}" y1="${y(1)}" x2="${x(0)}" y2="${y(H0)}" stroke="#f2f2f2" stroke-width="2" opacity=".5"/>`;
+  s+=`<line x1="${x(0)}" y1="${y(H0)}" x2="${x(X1)}" y2="${y(cl(hz(X1)))}" stroke="#e4002b" stroke-width="3" stroke-dasharray="7 6"/>`;
+  past.forEach(p=>{s+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="#f2f2f2"/>`});
+  s+=`<line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${Ht-B}" stroke="#a3a3a3" stroke-dasharray="3 4"/><text x="${x(0)+6}" y="${T+12}" font-size="12" font-weight="700" fill="#f2f2f2">Today</text>`;
+  s+=`<circle cx="${x(0)}" cy="${y(H0)}" r="7" fill="#e4002b"/><text x="${x(0)-10}" y="${y(H0)-10}" text-anchor="end" font-size="13" font-weight="700" fill="#f2f2f2">27 hours</text>`;
+  const hy=y(cl(hz(m)));
+  s+=`<line x1="${x(m)}" x2="${x(m)}" y1="${hy}" y2="${Ht-B}" stroke="#e4002b"/><circle cx="${x(m)}" cy="${hy}" r="10" fill="#e4002b" stroke="#fff" stroke-width="3"/>`;
+  svg.innerHTML=s;svg.setAttribute("font-family","Archivo,sans-serif");
+}
+function read(){
+  const m=+mo.value,h=hz(m),d=new Date(2026,10+m,1);
+  $("when").textContent=m?d.toLocaleDateString("en-GB",{month:"long",year:"numeric"}):"today, November 2026";
+  $("how").textContent=fmtH(h);
+  const r=[...refs].reverse().find(r=>h>=r[0]);
+  $("like").textContent=r?`Long enough for a task the size of ${r[2]}, start to finish, without a person stepping in.`:"Long enough for most of a working week's task, without a person stepping in.";
+  draw();
+}
+mo.addEventListener("input",read);
+const chartRO=new ResizeObserver(draw);chartRO.observe(svg);read();
+
+// ---------- professions
+const prof={
+ "Leadership":[["Board papers and performance reports","Market, competitor and customer research","First drafts of strategy options and business cases"],["Decisions made on live data, not last month's pack","Flatter, smaller teams with AI agents as colleagues","Strategy cycles shrink from years to quarters"],["Setting direction and making the call","Culture, trust and taking people with you","Accountability to the board, investors and regulators"]],
+ "Accounting":[["Data entry and bookkeeping","Bank and ledger reconciliations","Audit sampling and testing","First drafts of tax computations and reports"],["Auditors review AI's work instead of ticking and bashing","Month-end runs in days, with people handling exceptions","Advisory grows as compliance work shrinks"],["Professional judgement and scepticism","Signing the opinion and carrying the liability","Client trust and difficult conversations"]],
+ "Law":[["Document review and disclosure","Contract first drafts and redlines","Legal research and case summaries"],["Fewer billable hours on routine work; more fixed fees","Juniors supervise AI output from day one","In-house teams bring work back from firms"],["Strategy, advocacy and negotiation","Ethical duties to court and client","Accountability for the advice"]],
+ "Medicine":[["Reading scans and pathology slides","Clinical notes and letters","Triage and routine follow-up"],["Doctors spend more time with patients, less on records","Diagnosis becomes a second opinion with a machine","Drug discovery speeds up sharply"],["Consent, compassion and bedside judgement","Complex, uncertain cases","Responsibility for the patient"]],
+ "Engineering":[["Routine calculations and drawings","Code, simulation and testing","Compliance documentation"],["Small teams deliver what large teams did","Designs are explored by the thousand, not the dozen","Physical AI moves into factories and networks"],["Safety sign-off and public accountability","Understanding the real site and client","Deciding what is worth building"]],
+ "Finance":[["Report writing and variance commentary","Forecast models and scenario runs","Screening, monitoring and compliance checks"],["Analysts cover far more ground each","Continuous close and real-time reporting","Finance teams become smaller and more senior"],["Capital allocation decisions","Relationships with boards, lenders and investors","Owning the numbers"]]};
+const names=Object.keys(prof),ttl=["AI is taking on","The job is changing","Stays with people"];
+const showProf=n=>{document.querySelectorAll("#pills button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===n));
+  $("cols").innerHTML=prof[n].map((l,i)=>`<div><h3>${ttl[i]}</h3><ul>${l.map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("")};
+$("pills").innerHTML=names.map(n=>`<button type="button" aria-pressed="false">${n}</button>`).join("");
+$("pills").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showProf(b.textContent)});
+showProf(names[0]);
+
+const jobs=[["Jobs displaced","92M","roles by 2030","And 170 million new ones created: a net gain, for people who reskill in time.","WEF Future of Jobs 2025",92,"M"],["Jobs exposed","60%","in advanced economies","40% worldwide. About half stand to gain from AI; half could lose.","IMF, January 2024",60,"%"],["Already in use","88%","of organisations use AI","A third expect it to shrink their workforce.","Stanford AI Index 2026; McKinsey",88,"%"],["First to feel it","−20%","young developer jobs","Employment of software developers aged 22 to 25 has fallen nearly 20% since 2022.","Stanford AI Index 2026",20,"%","−"]];
+$("jobs").innerHTML=jobs.map(x=>`<div class="tile"><small>${x[0]}</small><b data-n="${x[5]}" data-s="${x[6]}" data-p="${x[7]||""}">${x[1]}</b><i>${x[2]}</i><p style="margin-top:12px">${x[3]}</p><p class="src">${x[4]}</p></div>`).join("");
+
+// ---------- reveal on view: draw curves, grow bars, count up
+const count=el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=el.dataset.p+Math.round(n*(1-(1-k)**3))+el.dataset.s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.id==="models")capSeen=true;if(!still)e.target.querySelectorAll("[data-n]").forEach(count);if(e.target.id!=="models")seen.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll("#inp .tile,#jobs,.prof .two>div,#models").forEach(el=>seen.observe(el));
+
+// ---------- live ticker
+const t0=Date.now(),RATE=700e9/(365*86400); // dollars per second
+const tk=()=>{$("tick").textContent="$"+Math.round((Date.now()-t0)/1000*RATE).toLocaleString("en-GB")};tk();setInterval(tk,60);
+
+// ---------- hero neural network
+const cv=$("net"),cx=cv.getContext("2d");let W=0,Hh=0,nodes=[],pulses=[],ptr=null,run=true;
+function size(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);
+  const n=Math.max(36,Math.min(110,Math.round(W*Hh/11000)));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*Hh,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,g:0}));pulses=[]}
+const near=(a,r)=>nodes.filter(b=>b!==a&&(a.x-b.x)**2+(a.y-b.y)**2<r*r);
+function fire(a){const nb=near(a,150);if(nb.length&&pulses.length<70){const b=nb[Math.random()*nb.length|0];pulses.push({a,b,t:0,s:.012+Math.random()*.014})}}
+function frame(){
+  if(!run)return;cx.clearRect(0,0,W,Hh);
+  const R=150;
+  for(const a of nodes){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>Hh)a.vy*=-1;a.g*=.94;
+    if(ptr){const d=Math.hypot(a.x-ptr.x,a.y-ptr.y);if(d<170){a.g=Math.max(a.g,1-d/170);if(Math.random()<.02)fire(a)}}}
+  cx.lineWidth=1;
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d2=(a.x-b.x)**2+(a.y-b.y)**2;if(d2<R*R){const k=1-Math.sqrt(d2)/R,g=Math.max(a.g,b.g);cx.strokeStyle=g>.05?`rgba(228,0,43,${.12+k*.5*g})`:`rgba(242,242,242,${k*.13})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const a of nodes){cx.fillStyle=a.g>.05?`rgba(228,0,43,${.5+a.g*.5})`:"rgba(242,242,242,.55)";cx.beginPath();cx.arc(a.x,a.y,2+a.g*3.5,0,7);cx.fill()}
+  pulses=pulses.filter(p=>{p.t+=p.s;const x=p.a.x+(p.b.x-p.a.x)*p.t,y=p.a.y+(p.b.y-p.a.y)*p.t;cx.fillStyle="#e4002b";cx.shadowColor="#e4002b";cx.shadowBlur=12;cx.beginPath();cx.arc(x,y,3,0,7);cx.fill();cx.shadowBlur=0;
+    if(p.t>=1){p.b.g=1;if(Math.random()<.72)fire(p.b);return false}return true});
+  if(Math.random()<.06)fire(nodes[Math.random()*nodes.length|0]);
+  if(!still)requestAnimationFrame(frame);
+}
+const hero=cv.parentElement;
+hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top}});
+hero.addEventListener("pointerleave",()=>ptr=null);
+const netRO=new ResizeObserver(()=>{size();if(still)frame()});netRO.observe(cv);
+const netIO=new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!run){run=true;requestAnimationFrame(frame)}else run=on});netIO.observe(cv);
+size();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
