@@ -33,13 +33,13 @@ a{color:inherit}
 
 nav{position:sticky;top:0;z-index:10;background:rgba(11,11,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
-.logo{font:800 clamp(16px,2vw,20px) var(--f);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{min-height:44px;font:800 clamp(16px,2vw,20px) var(--f);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo i{width:14px;height:14px;background:var(--red);display:block;flex:none}
 nav .links{display:flex;gap:20px}
 nav .links a{text-decoration:none;color:var(--grey);font-weight:600}
 nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
 nav .btn{min-height:44px;padding:0 14px}
-@media(max-width:860px){nav .links{display:none}}
+@media(max-width:860px){nav .wrap{flex-wrap:wrap;column-gap:12px;row-gap:0}nav .links{order:3;width:100%;overflow-x:auto;gap:22px;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-top:1px solid var(--line)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;font-size:15px}html{scroll-padding-top:116px}}
 
 /* hero */
 .hero{position:relative;min-height:min(92vh,900px);display:grid;align-items:center;overflow:hidden;padding-block:clamp(48px,7vw,96px) clamp(120px,14vw,200px)}
@@ -150,6 +150,16 @@ footer ol{margin:0;padding-left:20px;columns:2 320px;column-gap:48px;font-size:1
 footer li{margin-bottom:8px;break-inside:avoid}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.waves svg{animation:none}.tile path{transition:none;stroke-dashoffset:0}.bars u i{transition:none;width:var(--w)}}
 h1,h2,h3,.logo,.tile b,.cap .big,.read .how,.read .when,.tick b{font-stretch:112%}.cap .big{font-stretch:125%}
+.yrs{padding-top:80px}.mlist{display:none}
+@media(max-width:600px){
+.yrs{padding-top:28px}
+.mark{font-size:0;top:-24px}.mark small{display:none}
+.years span{font-size:13px}
+.mlist{display:grid;gap:10px;list-style:none;padding:0;margin:28px 0 0}
+.mlist li{border-left:4px solid var(--red);padding-left:12px}
+.hero{min-height:0}
+.tabs button{min-height:64px}
+}
 </style>
 </head>
 <body>
@@ -250,7 +260,7 @@ h1,h2,h3,.logo,.tile b,.cap .big,.read .how,.read .when,.tick b{font-stretch:112
 <section class="band" id="when">
   <div class="wrap">
     <div class="head"><h2>The people building it say: this decade</h2><p>The leaders of the major AI labs have each said publicly when they expect AI that matches humans at most intellectual work. They have an interest in saying so, and they are also the closest to the work.</p></div>
-    <div style="padding-top:80px">
+    <div class="yrs">
       <div class="years">
         <div class="win" style="left:0;width:66.6%"></div>
         <div class="mark" style="left:5%">Amodei<small>Anthropic · ~2027</small></div>
@@ -259,6 +269,7 @@ h1,h2,h3,.logo,.tile b,.cap .big,.read .how,.read .when,.tick b{font-stretch:112
         <span>2027</span><span>2028</span><span>2029</span><span>2030</span><span>2031</span><span>2032</span>
       </div>
     </div>
+    <ul class="mlist"><li><b>Dario Amodei</b>, Anthropic: around 2027</li><li><b>Demis Hassabis</b>, Google DeepMind: 2028 to 2030</li><li><b>Elon Musk</b>, xAI: 2030 to 2031</li></ul>
     <p class="src" style="margin-top:24px">Predictions from public statements in 2025 and 2026, not certainties.</p>
   </div>
 </section>
