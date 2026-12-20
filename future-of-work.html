@@ -36,10 +36,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .logo{min-height:44px;font:800 clamp(16px,2vw,20px) var(--f);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo i{width:14px;height:14px;background:var(--red);display:block;flex:none}
 nav .links{display:flex;gap:20px}
-nav .links a{text-decoration:none;color:var(--grey);font-weight:600}
+nav .links a{text-decoration:none;color:var(--grey);font-weight:600;white-space:nowrap}
 nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
 nav .btn{min-height:44px;padding:0 14px}
-@media(max-width:860px){nav .wrap{flex-wrap:wrap;column-gap:12px;row-gap:0}nav .links{order:3;width:100%;overflow-x:auto;gap:22px;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-top:1px solid var(--line)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;font-size:15px}html{scroll-padding-top:116px}}
+@media(max-width:900px){nav .wrap{flex-wrap:wrap;column-gap:12px;row-gap:0}nav .links{order:3;width:100%;overflow-x:auto;gap:22px;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-top:1px solid var(--line)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;font-size:15px}html{scroll-padding-top:116px}}
 
 /* hero */
 .hero{position:relative;min-height:min(92vh,900px);display:grid;align-items:center;overflow:hidden;padding-block:clamp(48px,7vw,96px) clamp(120px,14vw,200px)}
