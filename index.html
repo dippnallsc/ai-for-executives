@@ -160,7 +160,6 @@ label.f textarea{min-height:90px;resize:vertical}
 @media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:auto minmax(0,1fr)}.opt em{grid-column:2;text-align:left}}
 .small{font-size:13px;opacity:.7}
 #msg{padding:16px;font-weight:600;display:none}
-#msg.ok{display:block;background:var(--red);color:#fff}
 #msg.err{display:block;border:2px solid var(--red)}
 
 .sign .two p.price{color:var(--invink);font-size:18px;margin-bottom:6px}.price b{font-size:44px;font-stretch:112%;font-weight:800;color:var(--red);line-height:1.1;margin-right:6px}
@@ -181,6 +180,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .tl div::before{top:4px;left:-29px}
 .tutor{grid-template-columns:72px minmax(0,1fr);gap:16px}
 }
+#done{outline:none;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-top:4px solid var(--red);background:color-mix(in srgb,currentColor 4%,transparent);padding:clamp(22px,4vw,36px);display:grid;gap:22px}
+#done[hidden],#f[hidden]{display:none}
+.dhead{display:flex;gap:16px;align-items:center}
+.dhead svg{width:52px;height:52px;flex:none}
+.dk{margin:0 0 4px;color:var(--red);font-weight:700;font-size:15px}
+#done h3{font-size:clamp(26px,3vw,34px);font-stretch:112%;font-weight:800;line-height:1.1;margin:0}
+#done p{margin:0}
+#done dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin:0;padding:18px 0;border-block:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+#done dt{opacity:.65}
+#done dd{margin:0;font-weight:600}
+.next{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+.next li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;counter-increment:n}
+.next li::before{content:counter(n);width:32px;height:32px;display:grid;place-items:center;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:15px}
+.next b{display:block}
+.next span{opacity:.7;font-size:15px}
+#again{justify-self:start;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:480px){#done dl{grid-template-columns:minmax(0,1fr);gap:2px}#done dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -406,6 +422,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <div><button class="btn" type="submit" id="go">Request my seat</button></div>
       <p class="small">We only use your email to reply about this course.</p>
     </form>
+    <div id="done" hidden tabindex="-1" role="status">
+      <div class="dhead"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="var(--red)"/><path d="M15 27l7 7 15-16" fill="none" stroke="#fff" stroke-width="4"/></svg><div><p class="dk">Request received</p><h3 id="dname"></h3></div></div>
+      <p id="dtext"></p>
+      <dl>
+        <dt>Location</dt><dd id="dcity"></dd>
+        <dt>Dates</dt><dd id="ddates"></dd>
+        <dt>Venue</dt><dd id="dvenue"></dd>
+        <dt>Price</dt><dd id="dprice"></dd>
+      </dl>
+      <ol class="next">
+        <li><div><b>We review your request</b><span>Seats are limited, so each request is checked by our team.</span></div></li>
+        <li><div><b>We confirm your seat</b><span>If your first choice is full, we will offer you the next date.</span></div></li>
+        <li><div><b>Before the day</b><span>Your AI readiness diagnostic and joining details arrive by email.</span></div></li>
+      </ol>
+      <button class="btn" type="button" id="again">Request another seat</button>
+    </div>
   </div>
 </section>
 
@@ -485,6 +517,8 @@ const FORM_ENDPOINT=API+"/seat-request";
 fetch(API+"/health").catch(()=>{}); // wakes the service early so the form sends quickly
 const f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
 const say=(t,k)=>{msg.textContent=t;msg.className=k};
+const done=document.getElementById("done");
+document.getElementById("again").addEventListener("click",()=>{done.hidden=true;f.hidden=false;f.querySelector("input[name=cohort]:checked")?.focus()});
 f.addEventListener("submit",async e=>{
   e.preventDefault();
   const name=f.name.value.trim(),email=f.email.value.trim(),cohort=(f.querySelector("input[name=cohort]:checked")||{}).value;
@@ -498,7 +532,11 @@ f.addEventListener("submit",async e=>{
     const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({website:f.website.value,name,email,company:f.company.value.trim(),role:f.role.value,city:co.city,date:co.dates,venue:co.v.replace(/&amp;/g,"&"),price:co.price,notes:f.notes.value.trim()})});
     const out=await res.json().catch(()=>({}));
     if(!res.ok||!out.ok)throw new Error(out.error||res.status);
-    say(`Thanks, ${name}. Your request for ${co.city} on ${co.dates} is in. We'll email ${email} to let you know if you can make it.`,"ok");
+    const $d=id=>document.getElementById(id);
+    $d("dname").textContent=`Thank you, ${name}.`;
+    $d("dtext").textContent=`Your seat request is with our team. We will reply to ${email} to confirm your place.`;
+    $d("dcity").textContent=co.city;$d("ddates").textContent=co.dates;$d("dvenue").textContent=co.v.replace(/&amp;/g,"&");$d("dprice").textContent=co.price+" per person";
+    msg.className="";f.hidden=true;done.hidden=false;done.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});done.focus({preventScroll:true});
     f.reset();sel(cohort);
   }catch(err){say("Sorry, your request couldn't be sent. Please try again in a moment.","err")}
   go.disabled=false;go.textContent="Request my seat";
